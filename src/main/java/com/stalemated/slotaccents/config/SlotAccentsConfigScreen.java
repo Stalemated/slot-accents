@@ -26,7 +26,8 @@ public final class SlotAccentsConfigScreen {
                 .category(config, "color_rules", tab -> tab
                         .label("color_rules")
                         .nestedMap(COLOR_RULES)
-                        .nestedMapLists(COLOR_RULES, targetsOfEachRule()));
+                        .nestedMapLists(COLOR_RULES, targetsOfEachRule()))
+                .category(config, "new_item_marks", tab -> tab.group("new_item_marks", marks -> marks.includePrefix("newItemMarks")));
     }
 
     private static NestListBinding<ColorRule> targetsOfEachRule() {

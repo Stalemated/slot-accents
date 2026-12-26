@@ -7,4 +7,8 @@ public class SlotAccentsConfig {
     @Comment("Slot borders")
     @Nest
     public BorderSettings borders = new BorderSettings();
+
+    @Comment("Marks on slots with new items")
+    @Nest
+    public NewItemMarkSettings newItemMarks = new NewItemMarkSettings();
 }

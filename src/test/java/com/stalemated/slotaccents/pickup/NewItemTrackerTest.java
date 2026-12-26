@@ -230,6 +230,7 @@ class NewItemTrackerTest {
         tick();
 
         openMenu = NO_MENU;
+        tracker.clearAll();
         settle();
         put(9, "dirt", 8);
         settle();
@@ -294,6 +295,88 @@ class NewItemTrackerTest {
         put(5, "apple", 1);
         settle();
         assertNew(5);
+    }
+
+    @Test
+    void aMarkIsForgottenWhenItsItemMoves() {
+        settle();
+        put(4, "diamond", 3);
+        settle();
+
+        clear(4);
+        put(10, "diamond", 3);
+        settle();
+
+        assertNew();
+    }
+
+    @Test
+    void aMarkIsForgottenWhenItsSlotLosesUnits() {
+        settle();
+        put(4, "diamond", 3);
+        settle();
+
+        put(4, "diamond", 2);
+        settle();
+
+        assertNew();
+    }
+
+    @Test
+    void aMarkIsForgottenWhenAdoptedContentsReplaceItsItem() {
+        settle();
+        put(4, "diamond", 3);
+        settle();
+
+        put(4, "apple", 3);
+        tracker.adopt(contents());
+
+        assertNew();
+    }
+
+    @Test
+    void aMarkStaysWhenAnotherStackJoinsIt() {
+        put(9, "diamond", 2);
+        settle();
+        put(4, "diamond", 3);
+        settle();
+
+        clear(9);
+        put(4, "diamond", 5);
+        settle();
+
+        assertNew(4);
+    }
+
+    @Test
+    void clearingASlotKeepsTheOtherMarks() {
+        settle();
+        put(4, "diamond", 1);
+        put(9, "dirt", 1);
+        settle();
+
+        tracker.clear(4);
+
+        assertNew(9);
+    }
+
+    @Test
+    void clearingEverythingAlsoCoversWhatWasStillArriving() {
+        settle();
+        openMenu = CHEST;
+        put(4, "diamond", 1);
+        settle();
+        put(9, "dirt", 1);
+        tick();
+
+        openMenu = NO_MENU;
+        tracker.clearAll();
+        settle();
+        assertNew();
+
+        put(10, "apple", 1);
+        settle();
+        assertNew(10);
     }
 
     private void put(int slot, String item, int units) {

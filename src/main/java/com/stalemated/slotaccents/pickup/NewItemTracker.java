@@ -22,6 +22,7 @@ public final class NewItemTracker<T> {
     private int ticksChanged;
     private boolean changedOnScreen;
     private int handWhenChanged;
+    private boolean changeAlreadySeen;
 
     private OptionalInt openMenu = OptionalInt.empty();
     private int ticksWithoutScreen;
@@ -37,6 +38,7 @@ public final class NewItemTracker<T> {
             return;
         }
 
+        forgetSlotsThatLostTheirItem(contents);
         boolean settled = contents.equals(latest);
         latest = contents;
         if (contents.equals(baseline)) {
@@ -47,6 +49,7 @@ public final class NewItemTracker<T> {
         if (ticksChanged == 0) {
             changedOnScreen = menu.isPresent();
             handWhenChanged = handSlot;
+            changeAlreadySeen = false;
         }
         ticksChanged++;
         if (!settled && ticksChanged < LONGEST_WAIT_TICKS) return;
@@ -56,9 +59,26 @@ public final class NewItemTracker<T> {
     }
 
     public void adopt(InventoryContents<T> contents) {
+        forgetSlotsThatLostTheirItem(contents);
         baseline = contents;
         latest = contents;
         ticksChanged = 0;
+    }
+
+    public void clear(int slot) {
+        newSlots.remove(slot);
+    }
+
+    public void clearAll() {
+        newSlots.clear();
+        changeAlreadySeen = true;
+    }
+
+    private void forgetSlotsThatLostTheirItem(InventoryContents<T> contents) {
+        newSlots.removeIf(slot -> {
+            SlotUnits<T> before = latest.storage().get(slot);
+            return contents.unitsOf(before.item(), slot) < before.units();
+        });
     }
 
     private void followScreen(OptionalInt menu) {
@@ -74,7 +94,10 @@ public final class NewItemTracker<T> {
 
         gainedUnits.forEach((item, gained) -> {
             if (gained < 0 && changedOnScreen) lentUnits.merge(item, -gained, Integer::sum);
-            if (gained > 0) markGrownSlots(contents, item, gained - takeBack(item, gained));
+            if (gained <= 0) return;
+
+            int newUnits = gained - takeBack(item, gained);
+            if (!changeAlreadySeen) markGrownSlots(contents, item, newUnits);
         });
     }
 
