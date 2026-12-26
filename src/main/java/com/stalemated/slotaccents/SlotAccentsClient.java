@@ -1,6 +1,7 @@
 package com.stalemated.slotaccents;
 
 import com.stalemated.lib.client.SLibConfigScreens;
+import com.stalemated.slotaccents.client.InventoryWatcher;
 import com.stalemated.slotaccents.client.SlotColors;
 import com.stalemated.slotaccents.config.SlotAccentsConfigRegistry;
 import com.stalemated.slotaccents.config.SlotAccentsConfigScreen;
@@ -18,6 +19,7 @@ implements ClientModInitializer
     public void onInitializeClient() {
         init();
         ClientTickEvents.END_CLIENT_TICK.register(minecraft -> SlotColors.forget());
+        ClientTickEvents.END_CLIENT_TICK.register(InventoryWatcher::tick);
     }
     //?} else {
     /*private SlotAccentsClient() {
