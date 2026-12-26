@@ -3,10 +3,8 @@
     "package": "com.stalemated.slotaccents.mixin",
     "compatibilityLevel": "${mixin_compatibility}",
     "minVersion": "0.8",
-    "mixins": [
-        "MinecraftServerMixin"
-    ],
     "client": [
+        "AbstractContainerScreenMixin"
     ],
     "injectors": {
         "defaultRequire": 1

@@ -1,8 +1,11 @@
 {
     "slot_accents.config.title": "Slot Accents",
-    "slot_accents.category.general": "General",
-    "slot_accents.option.enabled": "Enabled",
-    "slot_accents.option.enabled.desc": "Turns the mod on or off.",
-    "slot_accents.option.repeats": "Repeats",
-    "slot_accents.option.repeats.desc": "How many times the effect repeats."
+    "slot_accents.category.borders": "Slot Borders",
+    "slot_accents.group.borders": "Slot Borders",
+    "slot_accents.option.borders.enabled": "Enabled",
+    "slot_accents.option.borders.enabled.desc": "Draws a colored border on slots that hold an item.",
+    "slot_accents.option.borders.color_source": "Color Source",
+    "slot_accents.option.borders.color_source.desc": "Item Name uses the first color of the name, as the tooltip shows it. Rarity only uses the rarity of the item.",
+    "slot_accents.color_source.name": "Item Name",
+    "slot_accents.color_source.rarity": "Rarity"
 }

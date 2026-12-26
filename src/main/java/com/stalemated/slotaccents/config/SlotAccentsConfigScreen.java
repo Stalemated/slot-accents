@@ -1,6 +1,5 @@
 package com.stalemated.slotaccents.config;
 
-import com.stalemated.lib.compat.yacl.builder.YaclCategoryBuilder;
 import com.stalemated.lib.compat.yacl.builder.YaclScreenBuilder;
 import com.stalemated.lib.config.ConfigManager;
 import com.stalemated.slotaccents.SlotAccents;
@@ -17,6 +16,6 @@ public final class SlotAccentsConfigScreen {
 
     static YaclScreenBuilder builder(Screen parent, ConfigManager<SlotAccentsConfig> config) {
         return YaclScreenBuilder.create(parent, Component.translatable("slot_accents.config.title"), SlotAccents.MOD_ID)
-                .category(config, "general", YaclCategoryBuilder::autoGenerate);
+                .category(config, "borders", tab -> tab.nested("borders"));
     }
 }
