@@ -68,14 +68,14 @@ class AccentColorTest {
 
     @Test
     void aCommonItemGetsAWhiteBorderWhenCommonItemsAreShown() {
-        assertEquals(WHITE, AccentColor.of(Component.literal("Dirt"), COMMON, ColorSource.NAME, true));
-        assertEquals(WHITE, AccentColor.of(Component.literal("Dirt"), COMMON, ColorSource.RARITY, true));
-        assertEquals(WHITE, AccentColor.of(Component.literal("Dirt"), Style.EMPTY, ColorSource.NAME, true));
+        assertEquals(WHITE, AccentColor.of(Component.literal("Dirt"), false, COMMON, ColorSource.NAME, true));
+        assertEquals(WHITE, AccentColor.of(Component.literal("Dirt"), false, COMMON, ColorSource.RARITY, true));
+        assertEquals(WHITE, AccentColor.of(Component.literal("Dirt"), false, Style.EMPTY, ColorSource.NAME, true));
     }
 
     @Test
     void showingCommonItemsKeepsTheOtherColors() {
-        assertEquals(AQUA, AccentColor.of(Component.literal("Golden Apple"), RARE, ColorSource.NAME, true));
+        assertEquals(AQUA, AccentColor.of(Component.literal("Golden Apple"), false, RARE, ColorSource.NAME, true));
     }
 
     @Test
@@ -95,7 +95,35 @@ class AccentColorTest {
         assertEquals(AQUA, colorOf(name, RARE, ColorSource.RARITY));
     }
 
+    @Test
+    void aTieredItemTakesTheColorOfItsTier() {
+        assertEquals(RED, tierColorOf(tieredName(ChatFormatting.RED), COMMON, ColorSource.NAME));
+    }
+
+    @Test
+    void theTierColorComesBeforeTheRarity() {
+        assertEquals(RED, tierColorOf(tieredName(ChatFormatting.RED), RARE, ColorSource.RARITY));
+    }
+
+    @Test
+    void aWhiteTierHasNoBorder() {
+        assertEquals(NO_BORDER, tierColorOf(tieredName(ChatFormatting.WHITE), RARE, ColorSource.RARITY));
+    }
+
+    @Test
+    void aTierWithoutColorLeavesTheNameColor() {
+        assertEquals(AQUA, tierColorOf(Component.literal("Iron Axe"), RARE, ColorSource.NAME));
+    }
+
+    private static Component tieredName(ChatFormatting tier) {
+        return Component.literal("\u00A7F\uE000\u00A7r").append(" ").append(Component.literal("Iron Axe")).withStyle(tier);
+    }
+
+    private static OptionalInt tierColorOf(Component hoverName, Style rarityStyle, ColorSource source) {
+        return AccentColor.of(hoverName, true, rarityStyle, source, false);
+    }
+
     private static OptionalInt colorOf(Component hoverName, Style rarityStyle, ColorSource source) {
-        return AccentColor.of(hoverName, rarityStyle, source, false);
+        return AccentColor.of(hoverName, false, rarityStyle, source, false);
     }
 }

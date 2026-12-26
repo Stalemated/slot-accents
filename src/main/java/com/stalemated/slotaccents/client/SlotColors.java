@@ -1,6 +1,7 @@
 package com.stalemated.slotaccents.client;
 
 import com.stalemated.slotaccents.border.AccentColor;
+import com.stalemated.slotaccents.border.TierifyTier;
 import com.stalemated.slotaccents.config.BorderSettings;
 import com.stalemated.slotaccents.config.SlotAccentsConfigRegistry;
 import net.minecraft.network.chat.Style;
@@ -25,8 +26,12 @@ public final class SlotColors {
     }
 
     private static OptionalInt resolve(ItemStack stack) {
+        OptionalInt ruleColor = SlotAccentsConfigRegistry.colorRules().colorOf(stack);
+        if (ruleColor.isPresent()) return ruleColor;
+
         BorderSettings borders = SlotAccentsConfigRegistry.CONFIG.get().borders;
+        boolean tiered = borders.tierColor && TierifyTier.colorsNameOf(stack);
         Style rarityStyle = Style.EMPTY.withColor(stack.getRarity().color);
-        return AccentColor.of(stack.getHoverName(), rarityStyle, borders.colorSource, borders.showForCommon);
+        return AccentColor.of(stack.getHoverName(), tiered, rarityStyle, borders.colorSource, borders.showForCommon);
     }
 }
