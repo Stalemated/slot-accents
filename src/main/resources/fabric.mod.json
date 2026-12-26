@@ -16,10 +16,10 @@
     "environment": "${environment}",
     "entrypoints": {
         "main": [
-            "com.stalemated.templatemod.TemplateMod"
+            "com.stalemated.slotaccents.SlotAccents"
         ],
         "client": [
-            "com.stalemated.templatemod.TemplateModClient"
+            "com.stalemated.slotaccents.SlotAccentsClient"
         ]
     },
     "depends": {

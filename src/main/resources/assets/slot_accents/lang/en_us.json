@@ -1,0 +1,8 @@
+{
+    "slot_accents.config.title": "Slot Accents",
+    "slot_accents.category.general": "General",
+    "slot_accents.option.enabled": "Enabled",
+    "slot_accents.option.enabled.desc": "Turns the mod on or off.",
+    "slot_accents.option.repeats": "Repeats",
+    "slot_accents.option.repeats.desc": "How many times the effect repeats."
+}

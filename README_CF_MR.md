@@ -1,6 +1,6 @@
-# Template Mod
+# Slot Accents
 
-Template Mod description.
+Slot Accents description.
 
 ## Dependencies
 
@@ -27,4 +27,4 @@ Template Mod description.
 | 26.2             | Yes    |       | Yes         |
 | 26.3             | Yes    |       | Yes         |
 
-Source code is on [GitHub](https://github.com/Stalemated/template-mod).
+Source code is on [GitHub](https://github.com/Stalemated/slot-accents).

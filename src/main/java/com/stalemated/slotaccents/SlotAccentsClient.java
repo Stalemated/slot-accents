@@ -1,12 +1,12 @@
-package com.stalemated.templatemod;
+package com.stalemated.slotaccents;
 
 import com.stalemated.lib.client.SLibConfigScreens;
-import com.stalemated.templatemod.config.TemplateModConfigScreen;
+import com.stalemated.slotaccents.config.SlotAccentsConfigScreen;
 
 //? if fabric
 import net.fabricmc.api.ClientModInitializer;
 
-public final class TemplateModClient //? if fabric
+public final class SlotAccentsClient //? if fabric
 implements ClientModInitializer
 {
     //? if fabric {
@@ -15,11 +15,11 @@ implements ClientModInitializer
         init();
     }
     //?} else {
-    /*private TemplateModClient() {
+    /*private SlotAccentsClient() {
     }
     *///?}
 
     static void init() {
-        SLibConfigScreens.register(TemplateMod.MOD_ID, () -> TemplateModConfigScreen::create);
+        SLibConfigScreens.register(SlotAccents.MOD_ID, () -> SlotAccentsConfigScreen::create);
     }
 }
