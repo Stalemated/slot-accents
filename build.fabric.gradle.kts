@@ -11,6 +11,17 @@ plugins {
 
 val mixinConfigs = mixinConfigs(property("mod.id") as String, "fabric")
 
+repositories {
+    exclusiveContent {
+        forRepository { maven("https://cursemaven.com") { name = "CurseMaven" } }
+        filter { includeGroup("curse.maven") }
+    }
+    exclusiveContent {
+        forRepository { maven("https://maven.terraformersmc.com/releases") { name = "TerraformersMC EMI" } }
+        filter { includeGroup("dev.emi") }
+    }
+}
+
 dependencies {
     minecraft("com.mojang:minecraft:${sc.current.version}")
     loomx.applyMojangMappings()

@@ -25,6 +25,12 @@ publish.modrinth_environment = "client_only"
 publish.requires = ["s-lib"]
 publish.optional = ["yacl"]
 
+dev.tierify = true
+dev.trinkets = true
+dev.emi = true
+dev.immediatelyfast = true
+dev.inventory_sorter = true
+
 
 ["1.20.1"]
 mod.mc_releases = ["1.20", "1.20.1"]
@@ -34,3 +40,15 @@ deps.yacl = "3.6.6+1.20.1"
 mod.mc_compat = ">=1.20 <=1.20.1"
 deps.fabric_api = "0.92.2+1.20.1"
 deps.modmenu = "7.2.2"
+deps.tierify = "curse.maven:tierify-974356:5803071"
+deps.necronomicon = "maven.modrinth:necronomicon:1.6.0+1.20.1-fabric"
+deps.cloth_config = "maven.modrinth:cloth-config:11.1.165+fabric"
+deps.trinkets = "maven.modrinth:trinkets:3.7.2"
+deps.emi = "dev.emi:emi-fabric:1.1.24+1.20.1"
+deps.immediatelyfast = "maven.modrinth:immediatelyfast:Idc4tXPI"
+deps.inventory_sorter = "maven.modrinth:inventory-sorting:tr2ZGtz4"
+runtime.tierify = ["tierify", "necronomicon", "cloth_config"]
+runtime.trinkets = ["trinkets"]
+runtime.emi = ["emi"]
+runtime.immediatelyfast = ["immediatelyfast"]
+runtime.inventory_sorter = ["inventory_sorter"]
