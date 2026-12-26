@@ -13,20 +13,21 @@ class AccentColorTest {
     private static final Style COMMON = Style.EMPTY.withColor(ChatFormatting.WHITE);
     private static final Style RARE = Style.EMPTY.withColor(ChatFormatting.AQUA);
     private static final OptionalInt NO_BORDER = OptionalInt.empty();
+    private static final OptionalInt WHITE = OptionalInt.of(0xFFFFFF);
     private static final OptionalInt RED = OptionalInt.of(0xFF5555);
     private static final OptionalInt GREEN = OptionalInt.of(0x55FF55);
     private static final OptionalInt AQUA = OptionalInt.of(0x55FFFF);
 
     @Test
     void aPlainNameTakesTheRarityColor() {
-        assertEquals(AQUA, AccentColor.of(Component.literal("Golden Apple"), RARE, ColorSource.NAME));
+        assertEquals(AQUA, colorOf(Component.literal("Golden Apple"), RARE, ColorSource.NAME));
     }
 
     @Test
     void aRenamedRareItemFollowsItsName() {
         Component name = Component.literal("Golden Apple").withStyle(ChatFormatting.RED);
 
-        assertEquals(RED, AccentColor.of(name, RARE, ColorSource.NAME));
+        assertEquals(RED, colorOf(name, RARE, ColorSource.NAME));
     }
 
     @Test
@@ -35,34 +36,46 @@ class AccentColorTest {
                 .append(Component.literal("Red ").withStyle(ChatFormatting.RED))
                 .append(Component.literal("Blue").withStyle(ChatFormatting.BLUE));
 
-        assertEquals(RED, AccentColor.of(name, COMMON, ColorSource.NAME));
+        assertEquals(RED, colorOf(name, COMMON, ColorSource.NAME));
     }
 
     @Test
     void theColorOfAChildTextCounts() {
         Component name = Component.literal("").append(Component.literal("Inner").withStyle(ChatFormatting.GREEN));
 
-        assertEquals(GREEN, AccentColor.of(name, COMMON, ColorSource.NAME));
+        assertEquals(GREEN, colorOf(name, COMMON, ColorSource.NAME));
     }
 
     @Test
     void leadingSpacesDoNotDecideTheColor() {
         Component name = Component.literal("  ").append(Component.literal("Stone").withStyle(ChatFormatting.RED));
 
-        assertEquals(RED, AccentColor.of(name, RARE, ColorSource.NAME));
+        assertEquals(RED, colorOf(name, RARE, ColorSource.NAME));
     }
 
     @Test
     void aWhiteNameHasNoBorder() {
         Component name = Component.literal("Stone").withStyle(ChatFormatting.WHITE);
 
-        assertEquals(NO_BORDER, AccentColor.of(name, RARE, ColorSource.NAME));
+        assertEquals(NO_BORDER, colorOf(name, RARE, ColorSource.NAME));
     }
 
     @Test
     void aCommonItemHasNoBorder() {
-        assertEquals(NO_BORDER, AccentColor.of(Component.literal("Dirt"), COMMON, ColorSource.NAME));
-        assertEquals(NO_BORDER, AccentColor.of(Component.literal("Dirt"), COMMON, ColorSource.RARITY));
+        assertEquals(NO_BORDER, colorOf(Component.literal("Dirt"), COMMON, ColorSource.NAME));
+        assertEquals(NO_BORDER, colorOf(Component.literal("Dirt"), COMMON, ColorSource.RARITY));
+    }
+
+    @Test
+    void aCommonItemGetsAWhiteBorderWhenCommonItemsAreShown() {
+        assertEquals(WHITE, AccentColor.of(Component.literal("Dirt"), COMMON, ColorSource.NAME, true));
+        assertEquals(WHITE, AccentColor.of(Component.literal("Dirt"), COMMON, ColorSource.RARITY, true));
+        assertEquals(WHITE, AccentColor.of(Component.literal("Dirt"), Style.EMPTY, ColorSource.NAME, true));
+    }
+
+    @Test
+    void showingCommonItemsKeepsTheOtherColors() {
+        assertEquals(AQUA, AccentColor.of(Component.literal("Golden Apple"), RARE, ColorSource.NAME, true));
     }
 
     @Test
@@ -72,13 +85,17 @@ class AccentColorTest {
                 .append(Component.literal("Iron Axe"))
                 .withStyle(ChatFormatting.RED);
 
-        assertEquals(NO_BORDER, AccentColor.of(name, COMMON, ColorSource.NAME));
+        assertEquals(NO_BORDER, colorOf(name, COMMON, ColorSource.NAME));
     }
 
     @Test
     void theRaritySourceIgnoresTheName() {
         Component name = Component.literal("Golden Apple").withStyle(ChatFormatting.RED);
 
-        assertEquals(AQUA, AccentColor.of(name, RARE, ColorSource.RARITY));
+        assertEquals(AQUA, colorOf(name, RARE, ColorSource.RARITY));
+    }
+
+    private static OptionalInt colorOf(Component hoverName, Style rarityStyle, ColorSource source) {
+        return AccentColor.of(hoverName, rarityStyle, source, false);
     }
 }

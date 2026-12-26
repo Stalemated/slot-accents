@@ -12,11 +12,12 @@ public final class AccentColor {
     private AccentColor() {
     }
 
-    public static OptionalInt of(Component hoverName, Style rarityStyle, ColorSource source) {
+    public static OptionalInt of(Component hoverName, Style rarityStyle, ColorSource source, boolean showForCommon) {
         TextColor color = switch (source) {
             case NAME -> NameColor.ofFirstVisibleCharacter(Component.empty().append(hoverName).withStyle(rarityStyle));
             case RARITY -> rarityStyle.getColor();
         };
-        return color == null || color.getValue() == WHITE ? OptionalInt.empty() : OptionalInt.of(color.getValue());
+        if (color != null && color.getValue() != WHITE) return OptionalInt.of(color.getValue());
+        return showForCommon ? OptionalInt.of(WHITE) : OptionalInt.empty();
     }
 }

@@ -4,8 +4,22 @@
     "slot_accents.group.borders": "Slot Borders",
     "slot_accents.option.borders.enabled": "Enabled",
     "slot_accents.option.borders.enabled.desc": "Draws a colored border on slots that hold an item.",
+    "slot_accents.option.borders.hotbar": "Show in Hotbar",
+    "slot_accents.option.borders.hotbar.desc": "Also draws the border in the hotbar and on the offhand slot next to it.",
     "slot_accents.option.borders.color_source": "Color Source",
     "slot_accents.option.borders.color_source.desc": "Item Name uses the first color of the name, as the tooltip shows it. Rarity only uses the rarity of the item.",
+    "slot_accents.option.borders.show_for_common": "Show for Common Items",
+    "slot_accents.option.borders.show_for_common.desc": "Draws a white border on items with a white name or no color, such as common items.",
+    "slot_accents.option.borders.shape": "Shape",
+    "slot_accents.option.borders.shape.desc": "Low has a line at the bottom and sides that fade out toward the top. Full has four solid lines.",
+    "slot_accents.option.borders.rounded_corners": "Rounded Corners",
+    "slot_accents.option.borders.rounded_corners.desc": "Leaves out the corner pixels of the border.",
+    "slot_accents.option.borders.glow": "Glow",
+    "slot_accents.option.borders.glow.desc": "Adds a soft glow inside the border.",
+    "slot_accents.option.borders.over_item": "Draw Over Item",
+    "slot_accents.option.borders.over_item.desc": "Draws the border over the item instead of behind it. The item count and the durability bar stay on top.",
     "slot_accents.color_source.name": "Item Name",
-    "slot_accents.color_source.rarity": "Rarity"
+    "slot_accents.color_source.rarity": "Rarity",
+    "slot_accents.border_shape.low": "Low",
+    "slot_accents.border_shape.full": "Full"
 }
