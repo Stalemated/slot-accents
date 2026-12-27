@@ -11,7 +11,7 @@ public class NewItemMarkSettings {
 
     @Comment("DOT, GEM, EXCLAMATION or STAR. A resource pack can replace them in assets/slot_accents/textures/gui/new_item")
     @EnabledIf("newItemMarks.enabled")
-    public MarkIcon icon = MarkIcon.DOT;
+    public MarkIcon icon = MarkIcon.GEM;
 
     @Comment("Also draws the mark in the hotbar")
     @EnabledIf("newItemMarks.enabled")
