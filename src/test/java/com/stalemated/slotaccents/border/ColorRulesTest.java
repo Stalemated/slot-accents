@@ -10,9 +10,7 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.OptionalInt;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -22,7 +20,7 @@ class ColorRulesTest {
     private static final int ORANGE = 0xE8664F;
     private static final int GOLD = 0xFFAA00;
 
-    private final Map<String, ColorRule> rulesByName = new LinkedHashMap<>();
+    private final List<ColorRule> rules = new ArrayList<>();
     private final List<String> warnings = new ArrayList<>();
 
     @BeforeAll
@@ -65,11 +63,11 @@ class ColorRulesTest {
     }
 
     private void addRule(String name, int color, String... targets) {
-        rulesByName.put(name, new ColorRule(List.of(targets), TextColor.fromRgb(color)));
+        rules.add(new ColorRule(name, List.of(targets), TextColor.fromRgb(color)));
     }
 
     private OptionalInt colorOf(Item item) {
         warnings.clear();
-        return ColorRules.compile(rulesByName, warnings::add).colorOf(new ItemStack(item));
+        return ColorRules.compile(rules, warnings::add).colorOf(new ItemStack(item));
     }
 }

@@ -6,7 +6,6 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.OptionalInt;
 import java.util.function.Consumer;
 
@@ -19,23 +18,21 @@ public final class ColorRules {
         this.rules = rules;
     }
 
-    public static ColorRules compile(Map<String, ColorRule> rulesByName, Consumer<String> warnings) {
-        List<CompiledRule> compiled = new ArrayList<>();
-        rulesByName.forEach((name, rule) -> compiled.add(new CompiledRule(matchersOf(name, rule, warnings), rule.color.getValue())));
-        return new ColorRules(compiled);
+    public static ColorRules compile(List<ColorRule> rules, Consumer<String> warnings) {
+        return new ColorRules(rules.stream().map(rule -> new CompiledRule(matchersOf(rule, warnings), rule.color.getValue())).toList());
     }
 
     public OptionalInt colorOf(ItemStack stack) {
         return rules.stream().filter(rule -> rule.matches(stack)).mapToInt(CompiledRule::color).findFirst();
     }
 
-    private static List<TargetMatcher> matchersOf(String name, ColorRule rule, Consumer<String> warnings) {
+    private static List<TargetMatcher> matchersOf(ColorRule rule, Consumer<String> warnings) {
         List<TargetMatcher> matchers = new ArrayList<>();
         for (String target : rule.targets) {
             try {
                 matchers.add(TargetMatcherFactory.create(target));
             } catch (IllegalArgumentException invalidTarget) {
-                warnings.accept("Color rule '" + name + "' skips a target. " + invalidTarget.getMessage());
+                warnings.accept("Color rule '" + rule.name + "' skips a target. " + invalidTarget.getMessage());
             }
         }
         return matchers;

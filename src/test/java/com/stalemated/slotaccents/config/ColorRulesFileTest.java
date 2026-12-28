@@ -9,7 +9,6 @@ import org.junit.jupiter.api.io.TempDir;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
-import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -17,16 +16,18 @@ class ColorRulesFileTest {
     private static final String TWO_RULES = """
             {
                 "borders": {
-                    "colorRules": {
-                        "Swords": {
+                    "colorRules": [
+                        {
+                            "name": "Swords",
                             "targets": ["#minecraft:swords", "regex:.*_greatsword"],
                             "color": "gold"
                         },
-                        "Artifacts": {
+                        {
+                            "name": "Artifacts",
                             "targets": ["prominent:azhar"],
                             "color": "#E8664F"
                         }
-                    }
+                    ]
                 }
             }
             """;
@@ -42,10 +43,10 @@ class ColorRulesFileTest {
         config.modify(changed -> changed.borders.glow = false);
         config.reload();
 
-        Map<String, ColorRule> rules = config.get().borders.colorRules;
-        assertEquals(List.of("Swords", "Artifacts"), List.copyOf(rules.keySet()));
-        assertEquals(List.of("#minecraft:swords", "regex:.*_greatsword"), rules.get("Swords").targets);
-        assertEquals(0xFFAA00, rules.get("Swords").color.getValue());
-        assertEquals(0xE8664F, rules.get("Artifacts").color.getValue());
+        List<ColorRule> rules = config.get().borders.colorRules;
+        assertEquals(List.of("Swords", "Artifacts"), rules.stream().map(rule -> rule.name).toList());
+        assertEquals(List.of("#minecraft:swords", "regex:.*_greatsword"), rules.get(0).targets);
+        assertEquals(0xFFAA00, rules.get(0).color.getValue());
+        assertEquals(0xE8664F, rules.get(1).color.getValue());
     }
 }

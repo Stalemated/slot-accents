@@ -2,14 +2,13 @@ package com.stalemated.slotaccents.config;
 
 import com.stalemated.lib.config.annotation.Comment;
 import com.stalemated.lib.config.annotation.EnabledIf;
-import com.stalemated.lib.config.annotation.ItemDropdown;
 import com.stalemated.lib.config.annotation.Nest;
 import com.stalemated.slotaccents.border.BorderShape;
 import com.stalemated.slotaccents.border.ColorRule;
 import com.stalemated.slotaccents.border.ColorSource;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
 
 public class BorderSettings {
     @Comment("Draws a colored border on slots that hold an item")
@@ -49,6 +48,5 @@ public class BorderSettings {
 
     @Comment("Colors for the items you choose, before any other color. Each rule has a name, its targets and a color. If an item matches several rules, the first one in this file wins")
     @Nest
-    @ItemDropdown
-    public Map<String, ColorRule> colorRules = new LinkedHashMap<>();
+    public List<ColorRule> colorRules = new ArrayList<>();
 }
