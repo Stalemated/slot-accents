@@ -60,10 +60,10 @@ public final class SlotAccentPainter {
         BorderSettings borders = borders();
         if (stack.isEmpty() || !borders.enabled) return;
 
-        SlotColors.of(stack).ifPresent(color -> {
+        SlotColors.of(stack).ifPresent(color -> graphics.drawManaged(() -> {
             drawPieces(graphics, borders.shape.lines(borders.roundedCorners), x, y, z, color);
             if (borders.glow) drawPieces(graphics, borders.shape.glow(), x, y, z, color);
-        });
+        }));
     }
 
     private static void drawPieces(GuiGraphics graphics, List<BorderPiece> pieces, int x, int y, int z, int color) {
