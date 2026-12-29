@@ -15,6 +15,7 @@ class AccentColorTest {
     private static final OptionalInt NO_BORDER = OptionalInt.empty();
     private static final OptionalInt WHITE = OptionalInt.of(0xFFFFFF);
     private static final OptionalInt RED = OptionalInt.of(0xFF5555);
+    private static final OptionalInt ORANGE = OptionalInt.of(0xD1611F);
     private static final OptionalInt GREEN = OptionalInt.of(0x55FF55);
     private static final OptionalInt AQUA = OptionalInt.of(0x55FFFF);
 
@@ -89,6 +90,21 @@ class AccentColorTest {
     }
 
     @Test
+    void theAlphaOfANameColorIsIgnored() {
+        assertEquals(ORANGE, colorOf(nameColored(0xFFD1611F), COMMON, ColorSource.NAME));
+    }
+
+    @Test
+    void aWhiteNameWithAlphaHasNoBorder() {
+        assertEquals(NO_BORDER, colorOf(nameColored(0xFFFFFFFF), RARE, ColorSource.NAME));
+    }
+
+    @Test
+    void aWhiteNameWithAlphaGetsAWhiteBorderWhenCommonItemsAreShown() {
+        assertEquals(WHITE, AccentColor.of(nameColored(0xFFFFFFFF), false, COMMON, ColorSource.NAME, true));
+    }
+
+    @Test
     void theRaritySourceIgnoresTheName() {
         Component name = Component.literal("Golden Apple").withStyle(ChatFormatting.RED);
 
@@ -115,8 +131,17 @@ class AccentColorTest {
         assertEquals(AQUA, tierColorOf(Component.literal("Iron Axe"), RARE, ColorSource.NAME));
     }
 
+    @Test
+    void theAlphaOfATierColorIsIgnored() {
+        assertEquals(ORANGE, tierColorOf(nameColored(0xFFD1611F), RARE, ColorSource.RARITY));
+    }
+
+    private static Component nameColored(int color) {
+        return Component.literal("Azhar").withStyle(style -> style.withColor(color));
+    }
+
     private static Component tieredName(ChatFormatting tier) {
-        return Component.literal("\u00A7F\uE000\u00A7r").append(" ").append(Component.literal("Iron Axe")).withStyle(tier);
+        return Component.literal("§F\uE000§r").append(" ").append(Component.literal("Iron Axe")).withStyle(tier);
     }
 
     private static OptionalInt tierColorOf(Component hoverName, Style rarityStyle, ColorSource source) {

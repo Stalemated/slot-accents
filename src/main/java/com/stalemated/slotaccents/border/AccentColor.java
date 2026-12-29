@@ -9,6 +9,7 @@ import java.util.OptionalInt;
 
 public final class AccentColor {
     private static final int WHITE = 0xFFFFFF;
+    private static final int RGB_MASK = 0xFFFFFF;
 
     private AccentColor() {
     }
@@ -16,7 +17,8 @@ public final class AccentColor {
     public static OptionalInt of(Component hoverName, boolean tiered, Style rarityStyle, ColorSource source, boolean showForCommon) {
         TextColor tierColor = tiered ? hoverName.getStyle().getColor() : null;
         TextColor color = tierColor != null ? tierColor : colorFrom(source, hoverName, rarityStyle);
-        if (color != null && color.getValue() != WHITE) return OptionalInt.of(color.getValue());
+        int rgb = color == null ? WHITE : color.getValue() & RGB_MASK;
+        if (rgb != WHITE) return OptionalInt.of(rgb);
         return showForCommon ? OptionalInt.of(WHITE) : OptionalInt.empty();
     }
 
