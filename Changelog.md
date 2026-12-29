@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+- Fixed borders being drawn fully opaque on items with an animated gradient name, or any other name color that includes alpha
+- Each slot border is now drawn in one batch, improving performance
+
 ## 1.0.0
 
 **Initial release!**
